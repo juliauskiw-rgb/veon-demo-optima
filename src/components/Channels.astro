@@ -1,0 +1,57 @@
+---
+// Channel choice (R-002): a modal sheet from the bottom on phones, a panel next to the trigger from 768 px.
+// Triggers are plain links to #contacts; src/scripts/app.ts opens this dialog instead when scripting runs.
+// Also the sticky channel bar on phones after the first screen (hidden while #contacts is in view).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<dialog class="sheet" id="channels" aria-labelledby="sheet-title">
+  <div class="sheet__head">
+    <h2 id="sheet-title" class="sheet__title">Як вам зручніше?</h2>
+    <button type="button" class="sheet__close" data-close><Icon name="close" size={22} /><span class="visually-hidden">Закрити</span></button>
+  </div>
+  <ul class="sheet__list">
+    <li><a class="channel" href={contacts.telegram}><Icon name="telegram" /><span class="channel__text"><span class="channel__name">Telegram</span><span class="channel__hint">Чат підтримки школи</span></span></a></li>
+    <li><a class="channel" href={contacts.viber}><Icon name="viber" /><span class="channel__text"><span class="channel__name">Viber</span><span class="channel__hint num">+380 67 177 91 95</span></span></a></li>
+    <li><a class="channel" href={contacts.phone.href}><Icon name="phone" /><span class="channel__text"><span class="channel__name">Подзвонити</span><span class="channel__hint num">{contacts.phone.label}, {contacts.hours}</span></span></a></li>
+  </ul>
+</dialog>
+
+<div class="dock" data-dock data-rec="R-002">
+  <a href={contacts.telegram}><Icon name="telegram" size={20} />Telegram</a>
+  <a href={contacts.viber}><Icon name="viber" size={20} />Viber</a>
+  <a href={contacts.phone.href}><Icon name="phone" size={20} />Подзвонити</a>
+</div>
+
+<style>
+  .sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 90dvh; margin: 0; padding: 1rem var(--space) calc(1.5rem + env(safe-area-inset-bottom)); border: 0; border-radius: 16px 16px 0 0; background: var(--color-bg); color: var(--color-text); opacity: 0; transform: translateY(24px); transition: opacity var(--dur-close) var(--ease-out), transform var(--dur-close) var(--ease-out), display var(--dur-close) allow-discrete, overlay var(--dur-close) allow-discrete; }
+  .sheet[open] { opacity: 1; transform: none; transition-duration: var(--dur-open); }
+  @starting-style { .sheet[open] { opacity: 0; transform: translateY(24px); } }
+  .sheet::backdrop { background: var(--color-scrim); opacity: 0; transition: opacity var(--dur-close) var(--ease-out), display var(--dur-close) allow-discrete, overlay var(--dur-close) allow-discrete; }
+  .sheet[open]::backdrop { opacity: 1; }
+  @starting-style { .sheet[open]::backdrop { opacity: 0; } }
+  .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: 0.75rem; }
+  .sheet__title { font-size: 1.25rem; }
+  .sheet__close { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -10px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-text); cursor: pointer; }
+  .sheet__close:hover { background: var(--color-surface); }
+  .sheet__list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .sheet .channel { min-height: 60px; }
+
+  @media (min-width: 768px) {
+    .sheet { inset: auto; top: var(--sheet-y, 50%); left: var(--sheet-x, 50%); width: 22rem; padding: 1rem 1.25rem 1.25rem; border-radius: var(--radius); border: 1px solid var(--color-line-strong); transform: translateY(-8px); }
+    .sheet[open] { transform: none; }
+    @starting-style { .sheet[open] { transform: translateY(-8px); } }
+    .sheet::backdrop { background: none; }
+  }
+
+  .dock { position: fixed; inset: auto 0 0 0; z-index: 30; display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding-bottom: env(safe-area-inset-bottom); background: var(--color-line-strong); border-block-start: 1px solid var(--color-line-strong); transform: translateY(110%); transition: transform var(--dur) var(--ease-out); }
+  .dock a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 56px; background: var(--color-bg); color: var(--color-text); font-weight: var(--fw-strong); font-size: 0.9375rem; text-decoration: none; }
+  .dock a :global(.icon) { color: var(--color-action); }
+  .dock a:active { background: var(--color-surface); }
+  .dock.is-on { transform: none; }
+  @media (max-width: 767px) { :global(.js) .dock { display: grid; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet, .sheet::backdrop, .dock { transition: none; }
+    .sheet, .sheet[open] { transform: none; }
+  }
+</style>

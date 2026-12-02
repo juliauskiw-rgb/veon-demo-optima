@@ -1,0 +1,29 @@
+---
+// Section grade marker: a small 1–11 scale above the H2 with the grades the block is about (concept.md §5).
+// `outside` draws the scale muted with a note after it (the abroad block is about place, not grade).
+interface Props { grades?: number[]; outside?: string; label: string; dark?: boolean; }
+const { grades = [], outside, label, dark = false } = Astro.props;
+const all = Array.from({ length: 11 }, (_, i) => i + 1);
+---
+<div class:list={["mini", { "mini--dark": dark, "mini--outside": outside }]} role="img" aria-label={label}>
+  <ol class="mini__cells" aria-hidden="true">
+    {all.map((n) => <li class:list={["mini__cell", { "is-on": grades.includes(n) }]}>{n}</li>)}
+  </ol>
+  {outside && <span class="mini__note" aria-hidden="true">{outside}</span>}
+</div>
+
+<style>
+  .mini { display: flex; align-items: center; gap: 0.75rem; margin-block-end: 1.25rem; max-width: 100%; }
+  .mini__cells { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); width: min(100%, 19.25rem); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--color-line-strong); }
+  .mini__cell { position: relative; padding-block: 0.125rem 0.375rem; font-family: var(--font-body); font-size: 0.8125rem; line-height: 1; text-align: center; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .mini__cell + .mini__cell { border-inline-start: 1px solid var(--color-line); }
+  .mini__cell.is-on { color: var(--color-text); font-weight: var(--fw-strong); }
+  .mini__cell.is-on::after { content: ""; position: absolute; inset: auto 0 -1px; height: 4px; background: var(--color-accent); }
+  .mini__note { font-size: var(--fs-small); color: var(--color-muted); white-space: nowrap; }
+  .mini--outside .mini__cells { opacity: 0.55; width: min(55%, 12rem); }
+  .mini--dark .mini__cells { border-color: var(--color-line-on-dark); }
+  .mini--dark .mini__cell { color: var(--color-on-dark-muted); }
+  .mini--dark .mini__cell + .mini__cell { border-color: var(--color-line-on-dark); }
+  .mini--dark .mini__cell.is-on { color: var(--color-on-dark); }
+  @media (max-width: 400px) { .mini__note { white-space: normal; } }
+</style>

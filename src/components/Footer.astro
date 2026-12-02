@@ -1,0 +1,42 @@
+---
+// Light compact footer (concept.md §5): logo → #top, anchors, future sections, licence and legal entity.
+import FutureLink from "./FutureLink.astro";
+import { nav, futurePages, NOTE } from "../data/site";
+---
+<footer class="ftr">
+  <div class="container ftr__in">
+    <a class="ftr__logo" href="#top"><img src="/logo.svg" width="134" height="40" alt="Optima School, на початок сторінки" /></a>
+    <nav class="ftr__nav" aria-label="Розділи головної, футер">
+      <ul>{nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+    </nav>
+    <ul class="ftr__future">
+      {futurePages.map((p) => <li><FutureLink note={NOTE}>{p}</FutureLink></li>)}
+    </ul>
+    <div class="ftr__legal">
+      <p>ТОВ «ЦЕНТР ОСВІТИ „ОПТІМА“», ЄДРПОУ 39382856. Ліцензія: розпорядження КМДА від 20.12.2016 № 1274.</p>
+      <p class="ftr__policies"><FutureLink note={NOTE}>Політика конфіденційності</FutureLink><FutureLink note={NOTE}>Правила користування</FutureLink></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-surface); border-block-start: 1px solid var(--color-line); padding-block: 3rem 6rem; font-size: 0.9375rem; }
+  .ftr__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .ftr__logo { display: inline-flex; justify-self: start; }
+  .ftr__logo img { height: 36px; width: auto; }
+  .ftr ul { margin: 0; padding: 0; list-style: none; }
+  .ftr__nav ul { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .ftr__nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); font-weight: var(--fw-strong); text-decoration: none; }
+  .ftr__nav a:hover { color: var(--color-action); text-decoration: underline; }
+  .ftr__future { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  .ftr__legal { display: grid; gap: 0.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--fs-small); }
+  .ftr__policies { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+  @media (min-width: 768px) { .ftr { padding-block-end: 3rem; } }
+  @media (min-width: 1024px) {
+    .ftr__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+    .ftr__logo { grid-column: 1 / 3; }
+    .ftr__nav { grid-column: 3 / 12; justify-self: end; }
+    .ftr__future { grid-column: 1 / -1; }
+    .ftr__legal { grid-column: 1 / -1; }
+  }
+</style>

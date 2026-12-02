@@ -1,0 +1,66 @@
+/* Hallmark · shape: grade-scale index · genre: editorial · theme: custom · job: join · idea: "Одинадцять класів — одна шкала: батьки знаходять клас дитини, сторінка показує її формати, ціни й документи" · vibe: "ясна, документна, спокійно-яскрава, про вибір"
+ * paper: #FFFFFF · surface: absolute · accent: #99D420 (стан вибору), action #0066DD · display: Geologica · body: Onest · hero: великий H1 і шкала 1–11 на всю ширину як перемикач класу · nav: біла липка шапка, логотип, 5 якорів, телефон, кнопка «Консультація» (R-004, концепція §5) · footer: світлий, логотип, якорі, розділи у розробці, ліцензія і юрособа · imagery: скани ліцензій клієнта · signature: шкала 1–11, де лаймом світиться клас дитини, і та сама шкала над кожним блоком
+ * axes: light/geometric-sans/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a school page argues little by nature; the argument is carried by footnoted sources instead of «№1» claims */
+/* Hallmark · waive 7b · design/concept.md §5 and veon-concept colors: paper #FFFFFF, text on dark #FFFFFF · the approved palette is the school's own (logo, current site): white paper with the cool #F1F3F5 second level, approved before the build */
+/* Hallmark · waive 39b · Hero.astro .scale__digit, concept.md §5 «Перший екран» (11 digits ≈120 px on the 11-column grid) · the oversized digits are the grade scale itself, the page's signature selector; the regular controls (groups, buttons) stay 48–64 px */
+/* Hallmark · answer 23 · the large «1» in #nmt is lime by concept.md §5 (nmt row): it is the real 1st place (C-007), the one display figure on the page, on the dark block where lime is the action colour */
+/* Hallmark · answer F4 · concept.md §5 «Компоненти» and §8.9: one blue filled button on light; the lime variant exists only on the dark #nmt block, never on the same screen as blue */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts) and §8.9. One token system for the page. */
+:root {
+  /* palette (concept.md §5, §8.9) */
+  --color-bg: #FFFFFF;
+  --color-surface: #F1F3F5;
+  --color-text: #231F20;
+  --color-muted: #5C5859;
+  --color-action: #0066DD;
+  --color-action-hover: #0052B4;
+  --color-accent: #99D420;
+  --color-accent-hover: #ADE03F;
+  --color-accent-ink: #231F20;
+  --color-dark: #231F20;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #BDBABB;
+  --color-line: rgb(35 31 32 / 0.12);
+  --color-line-strong: rgb(35 31 32 / 0.28);
+  --color-line-on-dark: rgb(255 255 255 / 0.18);
+  --color-scrim: rgb(35 31 32 / 0.48);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --fs-scale: 5.25rem;
+  --fs-h1: clamp(2.375rem, 1.5rem + 3.2vw, 4.25rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.6vw, 2.75rem);
+  --fs-h3: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-proof: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-strong: 600;
+
+  /* shape and space (8 px rhythm) */
+  --radius: 8px;
+  --space: clamp(1.25rem, 0.2rem + 4.2vw, 5rem);
+  --gap: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+  --section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  --container: 1280px;
+  --header-h: 72px;
+  --btn-h: 52px;
+
+  /* motion (concept.md §8.5) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 280ms;
+  --dur-grow: 420ms;
+  --dur-open: 220ms;
+  --dur-close: 180ms;
+  --dur-micro: 200ms;
+}
+@media (min-width: 1024px) {
+  :root { --btn-h: 48px; }
+}
+@media (max-width: 1179px) {
+  :root { --header-h: 60px; }
+}

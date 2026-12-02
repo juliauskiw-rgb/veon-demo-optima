@@ -1,0 +1,136 @@
+---
+// «Карта форматів» (concept.md §5, §8.2): each format is a row with a grade-range band on the 1–11 track,
+// the «від» price and an ask link. The hero scale filters the rows (real data filtering, ux/demo-home.md §7).
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { formats, cambridge, NOTE } from "../data/site";
+const digits = Array.from({ length: 11 }, (_, i) => i + 1);
+const bandLabel = (from: number, to: number) => (from === to ? `${from} клас` : `${from}–${to} клас`);
+---
+<section id="formats" class="section" data-rec="R-005">
+  <div class="container">
+    <div class="section__head">
+      <h2>Формати навчання і ціни</h2>
+      <p class="section__lead">Смуга показує, для яких класів підходить формат. Ціни — базові або «від»: точну вартість для вашого класу назве консультант.</p>
+    </div>
+
+    <div class="map" data-map>
+      <div class="map__filter" aria-live="polite">
+        <span data-filter-label>Показано всі формати.</span>
+        <button type="button" class="text-link" data-filter-reset hidden>Показати всі</button>
+      </div>
+      <div class="map__head" aria-hidden="true">
+        <span>Формат</span>
+        <span class="map__digits">{digits.map((n) => <span class="num">{n}</span>)}</span>
+        <span>Ціна</span>
+      </div>
+      <ul class="map__rows">
+        {formats.map((f) => (
+          <li class="fmt" data-bands={f.bands.map((b) => `${b.from}-${b.to}`).join(",")}>
+            <div class="fmt__name">
+              <h3>{f.name}</h3>
+              <p class="fmt__who">{f.who}</p>
+            </div>
+            <div class="fmt__track">
+              <p class="fmt__range visually-hidden">Класи: {f.bands.map((b) => bandLabel(b.from, b.to)).join(" і ")}{f.bands.some((b) => b.dashed) ? ", за предметами" : ""}</p>
+              <div class="fmt__grid" aria-hidden="true">
+                {f.bands.map((b) => (
+                  <span class:list={["fmt__bar", { "fmt__bar--dashed": b.dashed }]} data-from={b.from} data-to={b.to} style={`grid-column:${b.from} / ${b.to + 1}`}>
+                    <span class="fmt__bar-label num">{bandLabel(b.from, b.to)}{b.dashed ? ", за предметами" : ""}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="fmt__price">
+              {f.bands.length > 1
+                ? f.bands.map((b) => <p class="fmt__sum num"><span class="fmt__for">{b.from}–{b.to} клас:</span> {b.price}</p>)
+                : <p class="fmt__sum num">{f.price}</p>}
+              {f.bands.length === 1 && <p class="fmt__note">{f.priceNote}</p>}
+            </div>
+            <a class="text-link fmt__ask" href="#contacts" data-channels>Запитати<span class="visually-hidden"> про формат {f.ask}</span><Icon name="arrow" size={18} /></a>
+          </li>
+        ))}
+        <li class="fmt fmt--off">
+          <div class="fmt__name">
+            <h3>{cambridge.name}</h3>
+            <p class="fmt__who">{cambridge.who}</p>
+          </div>
+          <div class="fmt__track">
+            <p class="fmt__offscale">Поза шкалою класів: рівень визначає співбесіда</p>
+          </div>
+          <div class="fmt__price">
+            <p class="fmt__sum num">{cambridge.price}</p>
+            <p class="fmt__note">{cambridge.priceNote}</p>
+          </div>
+          <a class="text-link fmt__ask" href="#contacts" data-channels>Записатися на співбесіду<span class="visually-hidden"> Cambridge</span><Icon name="arrow" size={18} /></a>
+        </li>
+      </ul>
+      <div class="map__foot">
+        <p>Знижки: 5% за оплату року одним платежем. Сезонні знижки діють за окремими програмами й не сумуються.</p>
+        <p class="map__more"><FutureLink note={NOTE}>Повна вартість і оплата</FutureLink><FutureLink note={NOTE}>Додаткові пакети</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map__filter { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; min-height: 44px; margin-block-end: 0.5rem; font-weight: var(--fw-strong); }
+  .map__head { display: none; }
+  .map__rows { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-line-strong); }
+  .fmt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-block: 1.5rem; border-block-end: 1px solid var(--color-line); transition: opacity var(--dur-grow) var(--ease-out); }
+  .fmt__who { margin-block-start: 0.375rem; color: var(--color-muted); font-size: 0.9375rem; max-width: 34rem; }
+  .fmt__grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); row-gap: 4px; align-items: center; min-height: 24px; background-image: repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px calc(100% / 11)); border-block-end: 1px solid var(--color-line); }
+  .fmt__bar { grid-row: 1; display: flex; align-items: center; min-height: 24px; padding-inline: 0.5rem; border-radius: 4px; background: var(--color-text); color: var(--color-on-dark); transform-origin: left center; transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out); }
+  .fmt__bar--dashed { background: none; border: 1.5px dashed var(--color-text); color: var(--color-text); }
+  .fmt__bar-label { font-size: 0.75rem; font-weight: var(--fw-strong); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fmt__offscale { display: flex; align-items: center; min-height: 24px; padding-inline: 0.75rem; border: 1px dotted var(--color-line-strong); border-radius: 4px; font-size: var(--fs-small); color: var(--color-muted); }
+  .fmt__price { display: grid; gap: 0.25rem; }
+  .fmt__sum { font-weight: var(--fw-strong); font-size: 1.1875rem; line-height: 1.25; }
+  .fmt__price .fmt__sum + .fmt__sum { margin-block-start: 0.125rem; }
+  .fmt__for { font-weight: var(--fw-regular); color: var(--color-muted); font-size: 0.9375rem; }
+  .fmt__note { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.4; }
+  .fmt__ask { justify-self: start; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 44px; padding-inline: 1rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius); }
+  .fmt__ask:hover { border-color: var(--color-text); }
+  .fmt__ask .icon { transition: transform var(--dur-micro) var(--ease-out); }
+  .fmt__ask:hover .icon, .fmt__ask:focus-visible .icon { transform: translateX(4px); }
+
+  /* Filter states set by the hero scale (src/scripts/app.ts) */
+  .map.is-filtered .fmt.is-dim { opacity: 0.35; }
+  .map.is-filtered .fmt__bar.is-hit { background: var(--color-accent); color: var(--color-accent-ink); }
+  .map.is-filtered .fmt__bar--dashed.is-hit { border-color: var(--color-text); }
+  .map.is-filtered .fmt__bar.is-miss { opacity: 0.35; }
+  .fmt__bar.is-grow { animation: bar-grow var(--dur-grow) var(--ease-out) both; animation-delay: var(--row-delay, 0ms); }
+  @keyframes bar-grow { from { transform: scaleX(0); } }
+
+  .map__foot { display: grid; gap: 0.5rem; margin-block-start: 1.5rem; color: var(--color-muted); font-size: 0.9375rem; }
+  .map__more { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+
+  @media (min-width: 900px) {
+    .map__head, .fmt { grid-template-columns: minmax(0, 2.5fr) minmax(0, 6fr) minmax(0, 2.4fr) 10.5rem; column-gap: var(--gap); align-items: center; }
+    .map__head { display: grid; padding-block: 0 0.625rem; font-size: var(--fs-small); color: var(--color-muted); }
+    .map__digits { font-size: 0.875rem; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); text-align: center; }
+    .map__head > span:last-child { grid-column: 3 / 5; }
+    .fmt { padding-block: 1.75rem; }
+    .fmt__grid { min-height: 40px; border: 0; }
+    .fmt__bar { min-height: 32px; }
+    .fmt__bar-label { font-size: 0.8125rem; }
+    .fmt__offscale { min-height: 32px; }
+    .fmt__ask { justify-self: end; text-align: right; white-space: nowrap; border-color: transparent; padding-inline: 0; }
+    .fmt__sum { font-size: 1.125rem; }
+  }
+  @media (min-width: 1200px) { .fmt__sum { white-space: nowrap; } }
+  @media (max-width: 899px) {
+    .fmt { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; }
+    .fmt__name, .fmt__track { grid-column: 1 / -1; }
+    .fmt__price { grid-column: 1; }
+    .fmt__ask { grid-column: 2; align-self: end; }
+  }
+  @media (max-width: 479px) {
+    .fmt { grid-template-columns: minmax(0, 1fr); }
+    .fmt__price, .fmt__ask { grid-column: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fmt__bar.is-grow { animation: none; }
+    .fmt, .fmt__bar { transition: none; }
+  }
+</style>

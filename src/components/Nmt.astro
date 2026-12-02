@@ -1,0 +1,72 @@
+---
+// NMT (concept.md §5): the only dark block; the large «1» is the real place in the education.ua ranking (C-007).
+import MiniScale from "./MiniScale.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NOTE } from "../data/site";
+const courses = [
+  "Підготовка до НМТ",
+  "Підготовка до ДПА",
+  "IT Academy",
+  "Репетитор",
+  "Тьюторський супровід",
+  "Консультація психолога",
+  "Англійська з носіями мови",
+  "Поглиблене вивчення предметів",
+];
+---
+<section id="nmt" class="section nmt on-dark">
+  <div class="container">
+    <div class="section__head">
+      <MiniScale grades={[10, 11]} label="Стосується 10–11 класів" dark />
+      <h2>Підготовка до НМТ і курси</h2>
+    </div>
+    <div class="nmt__in">
+      <figure class="nmt__rank">
+        <p class="nmt__one num" aria-hidden="true">1</p>
+        <figcaption>
+          <p class="nmt__cap"><span class="visually-hidden">Перше </span>місце серед онлайн-шкіл за результатами НМТ 2026 у рейтингу education.ua (публікація 11.09.2026).</p>
+          <p class="nmt__claim">За даними школи, за НМТ 2026 вона також 6-та серед шкіл Києва і 10-та серед усіх закладів загальної середньої освіти.</p>
+        </figcaption>
+      </figure>
+      <div class="nmt__side">
+        <ul class="nmt__list">
+          {courses.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="nmt__listener">Лише підготовка, без переведення в школу — формат Слухач, <span class="num">від 306 грн/міс</span> за предмет.</p>
+        <div class="nmt__act">
+          <a class="btn btn--lime" href="#contacts" data-channels>Запитати про підготовку<Icon name="arrow" size={20} /></a>
+          <FutureLink note={NOTE}>Усі курси</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nmt { background: var(--color-dark); color: var(--color-on-dark); }
+  .nmt__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .nmt__rank { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: end; }
+  .nmt__one { font-family: var(--font-display); font-weight: var(--fw-light); font-size: clamp(8rem, 4rem + 13vw, 15rem); line-height: 0.8; letter-spacing: -0.06em; color: var(--color-accent); margin-inline-start: -0.04em; }
+  .nmt__cap { font-size: var(--fs-lead); line-height: 1.4; color: var(--color-on-dark); }
+  .nmt__claim { margin-block-start: 0.75rem; font-size: var(--fs-small); color: var(--color-on-dark-muted); }
+  .nmt__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--color-line-on-dark); }
+  .nmt__list li { padding-block: 0.75rem; border-block-end: 1px solid var(--color-line-on-dark); }
+  .nmt__listener { margin-block-start: 1.5rem; color: var(--color-on-dark-muted); max-width: 36rem; }
+  .nmt__listener .num { color: var(--color-on-dark); font-weight: var(--fw-strong); }
+  .nmt__act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-block-start: 1.75rem; }
+
+  @media (max-width: 479px) {
+    .nmt__rank { grid-template-columns: minmax(0, 1fr); }
+    .nmt__act .btn { width: 100%; }
+  }
+  @media (min-width: 640px) {
+    .nmt__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+  @media (min-width: 1024px) {
+    .nmt__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .nmt__rank { grid-column: 1 / 6; grid-template-columns: minmax(0, 1fr); }
+    .nmt__cap { max-width: 26rem; }
+    .nmt__side { grid-column: 7 / 12; }
+  }
+</style>

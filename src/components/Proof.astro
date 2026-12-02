@@ -1,0 +1,35 @@
+---
+// Proof (concept.md §5): one large sentence with footnotes that separate the independent fact (C-007)
+// from the school's own claims (C-003, C-005). Sources are named as text: the demo links only to the school's channels.
+---
+<section id="proof" class="proof" aria-labelledby="proof-title">
+  <div class="container proof__in">
+    <h2 id="proof-title" class="visually-hidden">Що каже рейтинг і документи</h2>
+    <p class="proof__line">
+      Перші серед онлайн-шкіл за результатами НМТ&nbsp;2026<a class="fn" href="#fn-1" id="fnr-1" aria-describedby="fn-title">1</a>, з&nbsp;ліцензією КМДА №&nbsp;1274 від 2016&nbsp;року<a class="fn" href="#fn-2" id="fnr-2" aria-describedby="fn-title">2</a> і&nbsp;статусом Cambridge International School<a class="fn" href="#fn-3" id="fnr-3" aria-describedby="fn-title">3</a> — 11&nbsp;років і&nbsp;понад 20&nbsp;000 родин<a class="fn" href="#fn-4" id="fnr-4" aria-describedby="fn-title">4</a>.
+    </p>
+    <div class="proof__notes">
+      <p id="fn-title" class="visually-hidden">Джерела</p>
+      <ol>
+        <li id="fn-1">Рейтинг онлайн-шкіл education.ua за результатами НМТ 2026, публікація 11.09.2026.</li>
+        <li id="fn-2">Розпорядження КМДА від 20.12.2016 № 1274; ТОВ «ЦЕНТР ОСВІТИ „ОПТІМА“», ЄДРПОУ 39382856.</li>
+        <li id="fn-3">За даними школи.</li>
+        <li id="fn-4">За даними школи: також понад 13 000 випускників і понад 200 вчителів.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof { padding-block: clamp(3rem, 2rem + 3vw, 5rem); border-block: 1px solid var(--color-line); }
+  .proof__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .proof__line { font-family: var(--font-display); font-weight: var(--fw-light); font-size: var(--fs-proof); line-height: 1.25; letter-spacing: -0.01em; max-width: 30em; text-wrap: pretty; }
+  .proof__line .fn { font-size: 0.5em; padding-inline: 0.15em; }
+  .proof__notes ol { display: grid; gap: 0.375rem; margin: 0; padding-inline-start: 1.25rem; font-size: var(--fs-small); color: var(--color-muted); max-width: 46rem; }
+  .proof__notes li::marker { font-weight: var(--fw-strong); color: var(--color-action); }
+  @media (min-width: 1024px) {
+    .proof__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); }
+    .proof__line { grid-column: 1 / 10; }
+    .proof__notes { grid-column: 1 / 8; }
+  }
+</style>

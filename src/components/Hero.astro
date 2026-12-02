@@ -1,0 +1,141 @@
+---
+// First screen (concept.md §5, §8.3): static H1, one sentence, one primary action, the 1–11 scale as the grade switch (R-003).
+// 1440: 11 large digits on the 11-column grid + group row. 390: thin 11-tick indicator + 2×2 group buttons.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { groups } from "../data/site";
+const digits = Array.from({ length: 11 }, (_, i) => i + 1);
+---
+<section id="hero" class="hero" data-rec="R-003">
+  <div class="container hero__in">
+    <div class="hero__copy">
+      <h1>Дистанційна школа з 1 по 11 клас — там, де ви зараз</h1>
+      <p class="hero__lede">Ліцензована школа з документами державного зразка. Оберіть клас дитини, і сторінка покаже формати та ціни саме для нього.</p>
+    </div>
+    <div class="hero__act">
+      <a class="btn hero__cta" href="#contacts" data-channels data-rec="R-002">Підібрати формат з консультантом<Icon name="arrow" size={20} /></a>
+      <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="hero__demo">Безкоштовний демодоступ на 14 днів</FutureLink>
+    </div>
+
+    <div class="scale" data-scale>
+      <p class="scale__q" id="scale-q">Хто навчається?</p>
+      <div class="scale__digits" role="group" aria-labelledby="scale-q">
+        {digits.map((n) => (
+          <button type="button" class="scale__digit num" data-from={n} data-to={n} aria-pressed="false" style={`--i:${n}`}>
+            {n}<span class="visually-hidden"> клас</span>
+          </button>
+        ))}
+      </div>
+      <div class="scale__track" aria-hidden="true">
+        {digits.map((n) => <span class="scale__tick num">{n}</span>)}
+        <span class="scale__bar"></span>
+      </div>
+      <div class="scale__groups" role="group" aria-labelledby="scale-q">
+        {groups.map((g) => (
+          <button type="button" class={`scale__group scale__group--${g.id}`} data-from={g.from} data-to={g.to} aria-pressed="false">
+            <span class="scale__gname">{g.label}</span>
+            <span class="scale__grange num">{g.from}–{g.to} клас</span>
+          </button>
+        ))}
+        <a class="scale__group scale__group--abroad" href="#abroad" data-abroad>
+          <span class="scale__gname">За кордоном</span>
+          <span class="scale__grange">з будь-якої країни</span>
+        </a>
+      </div>
+      <p class="scale__status" aria-live="polite">
+        <span data-status>Оберіть клас або групу класів.</span>
+        <a class="text-link" href="#formats" data-show>Показати формати</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(1.5rem, 0.6rem + 3vw, 3.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hero h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -0.025em; max-width: 15ch; text-wrap: balance; }
+  .hero__lede { margin-block-start: 1rem; font-size: var(--fs-lead); color: var(--color-muted); max-width: 34rem; }
+  .hero__act { display: grid; gap: 0.25rem; justify-items: start; }
+  .hero__cta { width: 100%; padding-inline: 1rem; }
+  .hero__act :global(.hero__demo) { font-size: 0.9375rem; }
+  .hero__cta { white-space: nowrap; }
+  @media (max-width: 359px) { .hero__cta { font-size: 0.875rem; padding-inline: 0.75rem; } .hero__cta :global(.icon--arrow) { display: none; } }
+  .hero__copy { order: 1; }
+  .scale { order: 2; }
+  .hero__act { order: 3; }
+
+  /* Scale */
+  .scale { display: grid; grid-template-columns: minmax(0, 1fr); margin-block-start: 0.25rem; }
+  .scale__q { font-weight: var(--fw-strong); margin-block-end: 0.75rem; }
+  .scale__digits { display: none; }
+  .scale__track { position: relative; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); border-block-end: 1px solid var(--color-line-strong); margin-block-end: 0.875rem; }
+  .scale__tick { padding-block: 0 0.5rem; font-size: 0.8125rem; line-height: 1; text-align: center; color: var(--color-muted); }
+  .scale__tick + .scale__tick { border-inline-start: 1px solid var(--color-line); }
+  .scale__bar { position: absolute; left: 0; bottom: -1px; width: 100%; height: 6px; background: var(--color-accent); transform-origin: left center; transform: translateX(calc((var(--from, 1) - 1) / 11 * 100%)) scaleX(calc((var(--to, 11) - var(--from, 1) + 1) / 11)); transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out); }
+  /* resting hint: a thin lime line under the whole scale (all classes); selection thickens and narrows it */
+  .scale:not(.has-pick) .scale__bar { height: 3px; }
+
+  .scale__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .scale__group { display: grid; align-content: center; gap: 0.125rem; min-height: 56px; padding: 0.5rem 0.875rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .scale__group:hover { border-color: var(--color-text); }
+  .scale__group:active { transform: scale(0.98); }
+  .scale__group[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .scale__group--abroad { border-style: dashed; }
+  .scale__gname { font-weight: var(--fw-strong); line-height: 1.2; white-space: nowrap; }
+  .scale__grange { font-size: var(--fs-small); color: var(--color-muted); line-height: 1.3; white-space: nowrap; }
+  .scale__group[aria-pressed="true"] .scale__grange { color: var(--color-text); }
+  .scale__status { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; margin-block-start: 0.5rem; min-height: 44px; }
+  .scale__status [data-status] { font-weight: var(--fw-strong); }
+  .scale__status [data-show] { display: none; }
+  .scale__status { display: none; }
+  .scale.has-pick .scale__status { display: flex; }
+  .scale.has-pick .scale__status [data-show] { display: inline-flex; }
+
+  /* Motion 3, mobile: the thin scale arrives in one move */
+  :global(.js) .scale:not(.is-ready) .scale__track { animation: scale-in 300ms var(--ease-out) 80ms both; }
+
+  @media (min-width: 640px) {
+    .hero__cta { width: auto; }
+    .scale__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0; align-items: start; }
+    .hero__copy, .scale, .hero__act { order: 0; }
+    .hero__copy { grid-column: 1 / 8; }
+    .hero h1 { max-width: 16ch; }
+    .hero__act { grid-column: 8 / 12; justify-items: stretch; padding-block-start: 0.5rem; }
+    .hero__cta { width: 100%; }
+    .hero__act :global(.hero__demo) { justify-self: start; }
+
+    .scale { grid-column: 1 / -1; grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: 0; container-type: inline-size; margin-block-start: clamp(2rem, 0.5rem + 3vw, 3.5rem); }
+    .scale__q { grid-column: 1 / -1; margin-block-end: 0.25rem; color: var(--color-muted); font-weight: var(--fw-regular); }
+    .scale__digits { display: contents; }
+    .scale__digit { grid-row: 2; display: flex; align-items: flex-end; min-height: 1.2em; padding: 0 0 0.25rem 0.625rem; border: 0; border-inline-start: 1px solid var(--color-line); background: none; color: var(--color-text); font-family: var(--font-display); font-weight: var(--fw-light); font-size: clamp(3rem, 5.8cqi, var(--fs-scale)); line-height: 1; letter-spacing: -0.05em; cursor: pointer; transition: color var(--dur-micro) var(--ease-out); }
+    .scale__digit:hover { color: var(--color-action); }
+    .scale.has-pick .scale__digit { color: var(--color-muted); }
+    .scale.has-pick .scale__digit.is-in { color: var(--color-text); }
+    .scale.has-pick .scale__digit:hover { color: var(--color-action); }
+    :global(.js) .scale:not(.is-ready) .scale__digit { animation: digit-in 300ms var(--ease-out) both; animation-delay: calc(var(--i) * 30ms + 40ms); }
+
+    .scale__track { grid-row: 3; grid-column: 1 / -1; height: 0; border-block-end-width: 1px; margin: 0; animation: none; }
+    .scale__tick { display: none; }
+    .scale__bar { height: 8px; bottom: -4px; }
+    .scale:not(.has-pick) .scale__bar { height: 4px; bottom: -2px; }
+
+    .scale__groups { display: contents; }
+    .scale__group { grid-row: 4; margin-block-start: 1rem; min-height: 64px; border-radius: var(--radius); }
+    .scale__group--primary { grid-column: 1 / 5; margin-inline-end: 0.5rem; }
+    .scale__group--middle { grid-column: 5 / 10; margin-inline-end: 0.5rem; }
+    .scale__group--senior { grid-column: 10 / 12; }
+    .scale__group--abroad { grid-row: 5; grid-column: 10 / 12; margin-block-start: 0.75rem; }
+    .scale__status { grid-row: 5; grid-column: 1 / 10; margin-block-start: 0.75rem; }
+  }
+
+  @keyframes digit-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes scale-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .scale .scale__digit, :global(.js) .scale .scale__track, :global(.js) .scale:not(.is-ready) .scale__digit, :global(.js) .scale:not(.is-ready) .scale__track { animation: none; }
+    .scale__bar { transition: none; }
+  }
+</style>

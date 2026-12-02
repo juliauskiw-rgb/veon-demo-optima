@@ -1,0 +1,101 @@
+---
+// Sticky white header (concept.md §5 «Навігація»): logo → #top, 5 anchors in a row from 1180 px, phone, «Консультація».
+// Below 1180 px: logo, «Консультація», full-screen menu (native popover, works without scripts).
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, contacts, NOTE } from "../data/site";
+---
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top">
+      <img src="/logo.svg" width="134" height="40" alt="Optima School, на початок сторінки" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи головної" data-rec="R-004">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__aside">
+      <FutureLink note={NOTE} class="hdr__quiet">Увійти</FutureLink>
+      <span class="hdr__lang hdr__quiet-wrap"><span class="hdr__lang-on" aria-label="Українська версія">UA</span><FutureLink note={NOTE} class="hdr__quiet">RU</FutureLink></span>
+      <a class="hdr__phone num" href={contacts.phone.href}>{contacts.phone.label}</a>
+      <a class="btn hdr__cta" href="#contacts" data-channels data-rec="R-002">Консультація</a>
+      <button class="hdr__burger" type="button" popovertarget="menu" aria-controls="menu">
+        <Icon name="menu" size={24} /><span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu" class="menu" popover>
+    <div class="menu__top container">
+      <a class="hdr__logo" href="#top" data-menu-link>
+        <img src="/logo.svg" width="114" height="34" alt="Optima School, на початок сторінки" />
+      </a>
+      <button class="hdr__burger menu__close" type="button" popovertarget="menu" popovertargetaction="hide">
+        <Icon name="close" size={24} /><span class="visually-hidden">Закрити меню</span>
+      </button>
+    </div>
+    <div class="container menu__body">
+      <nav aria-label="Розділи головної, меню">
+        <ul class="menu__anchors">
+          {nav.map((item) => <li><a href={item.href} data-menu-link>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="channel menu__phone" href={contacts.phone.href}>
+        <Icon name="phone" />
+        <span class="channel__text"><span class="channel__name num">{contacts.phone.label}</span><span class="channel__hint">Офіс у Києві: {contacts.hours}</span></span>
+      </a>
+      <ul class="menu__quiet">
+        <li><FutureLink note={NOTE}>Увійти</FutureLink></li>
+        <li><FutureLink note={NOTE}>Російська версія</FutureLink></li>
+        <li><FutureLink note={NOTE}>Вступ</FutureLink></li>
+        <li><FutureLink note={NOTE}>Вартість і оплата</FutureLink></li>
+        <li><FutureLink note={NOTE}>Про школу</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 40; background: var(--color-bg); border-block-end: 1px solid var(--color-line); }
+  .hdr__in { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); }
+  .hdr__logo { display: inline-flex; flex: none; border-radius: 4px; }
+  .hdr__logo img { width: auto; height: 34px; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .hdr__nav a, .hdr__phone { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); text-decoration: none; font-size: 0.9375rem; font-weight: var(--fw-regular); }
+  .hdr__nav a::after { content: ""; position: absolute; inset: auto 0 8px; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+  .hdr__aside { display: flex; align-items: center; gap: 1.25rem; margin-inline-start: auto; }
+  .hdr__aside :global(.hdr__quiet), .hdr__quiet-wrap { display: none; }
+  .hdr__lang { align-items: center; gap: 0.5rem; font-size: 0.9375rem; }
+  .hdr__lang-on { font-weight: var(--fw-strong); }
+  .hdr__aside :global(.hdr__quiet) { font-size: 0.9375rem; }
+  .hdr__phone { display: none; font-weight: var(--fw-strong); white-space: nowrap; }
+  .hdr__phone:hover { color: var(--color-action); }
+  .hdr__cta { min-height: 44px; padding-inline: 1rem; font-size: 0.9375rem; white-space: nowrap; }
+  .hdr__burger { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -10px; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-text); cursor: pointer; }
+  .hdr__burger:hover { background: var(--color-surface); }
+
+  @media (min-width: 1180px) {
+    .hdr__logo img { height: 40px; }
+    .hdr__nav { display: block; margin-inline-start: 1rem; }
+    .hdr__aside :global(.hdr__quiet) { display: inline-flex; }
+    .hdr__quiet-wrap { display: inline-flex; }
+    .hdr__burger { display: none; }
+    .hdr__cta { min-height: var(--btn-h); padding-inline: 1.25rem; }
+  }
+  @media (min-width: 1400px) { .hdr__phone { display: inline-flex; } }
+  @media (max-width: 359px) { .hdr__in { gap: 0.75rem; } .hdr__logo img { height: 30px; } .hdr__cta { padding-inline: 0.75rem; } }
+
+  /* Full-screen menu (popover) */
+  .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); overflow-y: auto; opacity: 0; transform: translateY(-8px); transition: opacity var(--dur-open) var(--ease-out), transform var(--dur-open) var(--ease-out), display var(--dur-open) allow-discrete, overlay var(--dur-open) allow-discrete; }
+  .menu:popover-open { opacity: 1; transform: none; }
+  @starting-style { .menu:popover-open { opacity: 0; transform: translateY(-8px); } }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); border-block-end: 1px solid var(--color-line); }
+  .menu__body { display: grid; gap: 2rem; padding-block: 1.5rem 3rem; }
+  .menu__anchors { margin: 0; padding: 0; list-style: none; }
+  .menu__anchors a { display: flex; align-items: center; min-height: 56px; border-block-end: 1px solid var(--color-line); font-family: var(--font-display); font-weight: var(--fw-strong); font-size: 1.5rem; color: var(--color-text); text-decoration: none; }
+  .menu__quiet { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  @media (min-width: 1180px) { .menu { display: none; } }
+</style>

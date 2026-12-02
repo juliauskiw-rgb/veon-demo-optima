@@ -1,0 +1,43 @@
+---
+// Optima School homepage (VEON DEMO): design/concept.md + ux/demo-home.md.
+// Sections and ids from veon-concept: hero, proof, formats, abroad, nmt, documents, contacts.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Proof from "../components/Proof.astro";
+import Formats from "../components/Formats.astro";
+import Abroad from "../components/Abroad.astro";
+import Nmt from "../components/Nmt.astro";
+import Documents from "../components/Documents.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import Channels from "../components/Channels.astro";
+import { contacts } from "../data/site";
+
+const title = "Дистанційна школа «Оптіма» — 1–11 класи онлайн";
+const description = "Ліцензована дистанційна школа 1–11 класів: від Слухача до Cambridge, навчання з-за кордону, НМТ. Підберіть формат з консультантом у Telegram чи Viber.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Optima School",
+  alternateName: "Дистанційна школа «Оптіма»",
+  legalName: "ТОВ «ЦЕНТР ОСВІТИ \"ОПТІМА\"»",
+  telephone: "+380673339187",
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "пров. Тбіліський, 4/10, оф. 117-А", addressLocality: "Київ", postalCode: "04116", addressCountry: "UA" },
+  sameAs: contacts.socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Proof />
+  <Formats />
+  <Abroad />
+  <Nmt />
+  <Documents />
+  <Contacts />
+  <Footer slot="footer" />
+  <Channels slot="footer" />
+</Base>

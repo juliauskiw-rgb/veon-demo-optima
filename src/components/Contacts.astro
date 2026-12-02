@@ -1,0 +1,68 @@
+---
+// Contacts (concept.md §5, R-002; R-006 is a client decision: the header number is shown first, the rest are folded).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<section id="contacts" class="section section--surface contacts" data-rec="R-002">
+  <div class="container">
+    <div class="section__head">
+      <h2>Як зв'язатися зі школою</h2>
+      <p class="section__lead">Напишіть у месенджер або зателефонуйте: консультант допоможе підібрати формат для класу дитини.</p>
+    </div>
+    <div class="contacts__in">
+      <ul class="contacts__channels">
+        <li><a class="channel channel--big" href={contacts.telegram}><Icon name="telegram" size={26} /><span class="channel__text"><span class="channel__name">Telegram</span><span class="channel__hint">Чат підтримки школи</span></span></a></li>
+        <li><a class="channel channel--big" href={contacts.viber}><Icon name="viber" size={26} /><span class="channel__text"><span class="channel__name">Viber</span><span class="channel__hint num">+380 67 177 91 95</span></span></a></li>
+        <li><a class="channel channel--big" href={contacts.messenger}><Icon name="messenger" size={26} /><span class="channel__text"><span class="channel__name">Messenger</span><span class="channel__hint">Сторінка школи у Facebook</span></span></a></li>
+      </ul>
+
+      <div class="contacts__side">
+        <div class="contacts__phone">
+          <a class="contacts__main num" href={contacts.phone.href}>{contacts.phone.label}</a>
+          <p class="muted small">Офіс у Києві: {contacts.hours}</p>
+          <details class="contacts__more">
+            <summary>Інші номери</summary>
+            <ul>
+              {contacts.otherPhones.map((p) => <li><a class="num" href={p.href}>{p.label}</a></li>)}
+              <li><a class="num" href={contacts.warsaw.phone.href}>{contacts.warsaw.phone.label}</a> <span class="muted small">Варшава</span></li>
+            </ul>
+          </details>
+        </div>
+        <dl class="contacts__rows">
+          <div><dt>E-mail</dt><dd><a href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
+          <div><dt>Київ</dt><dd>{contacts.kyiv}</dd></div>
+          <div><dt>Варшава</dt><dd>{contacts.warsaw.name}, {contacts.warsaw.address}</dd></div>
+          <div><dt>Соцмережі</dt><dd><ul class="contacts__socials">{contacts.socials.map((s) => <li><a href={s.href}>{s.name}</a></li>)}</ul></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .contacts__channels { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  .channel--big { min-height: 76px; padding-inline: 1.25rem; }
+  .channel--big .channel__name { font-family: var(--font-display); font-size: 1.375rem; }
+  .contacts__main { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: var(--fw-strong); font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem); letter-spacing: -0.01em; color: var(--color-text); text-decoration: none; }
+  .contacts__main:hover { color: var(--color-action); }
+  .contacts__more { margin-block-start: 0.75rem; }
+  .contacts__more summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-action); font-weight: var(--fw-strong); cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  .contacts__more summary:hover { color: var(--color-action-hover); }
+  .contacts__more ul { display: grid; gap: 0; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+  .contacts__more a, .contacts__rows a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text); }
+  .contacts__more a:hover, .contacts__rows a:hover { color: var(--color-action); }
+  .contacts__rows { margin: 2rem 0 0; border-block-start: 1px solid var(--color-line-strong); }
+  .contacts__rows div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; padding-block: 0.875rem; border-block-end: 1px solid var(--color-line); }
+  .contacts__rows dt { font-size: var(--fs-small); color: var(--color-muted); }
+  .contacts__rows dd { margin: 0; overflow-wrap: anywhere; }
+  .contacts__socials { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 640px) {
+    .contacts__rows div { grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; align-items: baseline; }
+  }
+  @media (min-width: 1024px) {
+    .contacts__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .contacts__channels { grid-column: 1 / 6; }
+    .contacts__side { grid-column: 7 / 12; }
+  }
+</style>

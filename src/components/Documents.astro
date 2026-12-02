@@ -1,0 +1,63 @@
+---
+// Documents (concept.md §5): real licence scans from the school's site (WebP + srcset) and requisites.
+import MiniScale from "./MiniScale.astro";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+const scans = [
+  { file: "license-20_12_2016", alt: "Ліцензія у сфері загальної середньої освіти: розпорядження КМДА від 20.12.2016 № 1274, ТОВ «Центр освіти «Оптіма»", cap: "Розпорядження КМДА від 20.12.2016 № 1274" },
+  { file: "license-22_06_2015", alt: "Ліцензія КМДА у сфері загальної середньої освіти для ТОВ «Центр освіти «Оптіма», 22.06.2015", cap: "Ліцензія КМДА, 22.06.2015" },
+];
+---
+<section id="documents" class="section docs">
+  <div class="container">
+    <div class="section__head">
+      <MiniScale grades={[9, 11]} label="Документи державного зразка, оформлення за 9 і 11 клас" />
+      <h2>Ліцензія і документи</h2>
+      <p class="section__lead">Школа навчає за ліцензією у сфері загальної середньої освіти, учні отримують документи державного зразка.</p>
+    </div>
+    <div class="docs__in">
+      <ul class="docs__scans">
+        {scans.map((s) => (
+          <li>
+            <figure>
+              <img src={`/img/${s.file}-640.webp`} srcset={`/img/${s.file}-320.webp 320w, /img/${s.file}-640.webp 640w`} sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw" width="640" height="905" loading="lazy" decoding="async" alt={s.alt} />
+              <figcaption>{s.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div class="docs__side">
+        <dl class="docs__rows">
+          <div><dt>Ліцензія</dt><dd>Розпорядження Київської міської державної адміністрації від 20.12.2016 № 1274</dd></div>
+          <div><dt>Юрособа</dt><dd>ТОВ «ЦЕНТР ОСВІТИ „ОПТІМА“»</dd></div>
+          <div><dt>ЄДРПОУ</dt><dd class="num">39382856</dd></div>
+          <div><dt>Документи за 9 і 11 клас</dt><dd>Для Екстерну оформлення документів коштує <span class="num">+3 000 грн</span>.</dd></div>
+          <div><dt>Міжнародне визнання</dt><dd>ICDE, EBA, Erasmus+, ISO 29994:2021 <span class="docs__claim">(за даними школи)</span></dd></div>
+        </dl>
+        <p class="docs__more"><FutureLink note={NOTE}>Усі ліцензії та документи</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .docs__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .docs__scans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+  .docs__scans figure { margin: 0; }
+  .docs__scans img { width: 100%; aspect-ratio: 640 / 905; object-fit: cover; border: 1px solid var(--color-line-strong); border-radius: 4px; background: var(--color-bg); }
+  .docs__scans figcaption { margin-block-start: 0.625rem; font-size: var(--fs-small); color: var(--color-muted); line-height: 1.4; }
+  .docs__rows { margin: 0; border-block-start: 1px solid var(--color-line-strong); }
+  .docs__rows div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.125rem; padding-block: 1rem; border-block-end: 1px solid var(--color-line); }
+  .docs__rows dt { font-size: var(--fs-small); color: var(--color-muted); }
+  .docs__rows dd { margin: 0; }
+  .docs__claim { color: var(--color-muted); }
+  .docs__more { margin-block-start: 1rem; }
+  @media (min-width: 640px) {
+    .docs__rows div { grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .docs__in { grid-template-columns: repeat(11, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .docs__scans { grid-column: 1 / 6; }
+    .docs__side { grid-column: 7 / 12; }
+  }
+</style>
